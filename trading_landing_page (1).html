@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluation Trader Blueprint</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* --- GLOBAL RESET --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* --- GLOBAL STYLES --- */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      overflow-x: hidden;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* --- LIGHT MODE --- */
+    body.light {
+      background: #ffffff;
+      color: #111;
+    }
+
+    body.light .feature-box,
+    body.light .price-box {
+      background: #f3f3f3;
+      border-color: #ccc;
+    }
+
+    body.light header {
+      background: radial-gradient(circle at top, #579aff, #ffffff 70%);
+    }
+
+    /* --- NAVBAR --- */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(13, 17, 23, 0.75);
+      backdrop-filter: blur(12px);
+      z-index: 999;
+      transition: 0.3s;
+    }
+
+    nav .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    nav a {
+      margin-left: 25px;
+      opacity: 0.85;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 1;
+    }
+
+    .toggle-mode {
+      cursor: pointer;
+      padding: 10px 18px;
+      border: 1px solid #444;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .toggle-mode:hover {
+      background: #222;
+    }
+
+    /* --- HERO SECTION --- */
+    header {
+      padding: 140px 20px 120px;
+      text-align: center;
+      background: radial-gradient(circle at top, #1f6feb, #0d1117 65%);
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);} 
+      to {opacity: 1; transform: translateY(0);} 
+    }
+
+    h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    p.subtitle {
+      font-size: 1.4rem;
+      max-width: 700px;
+      margin: auto;
+      opacity: 0.85;
+    }
+
+    .cta-main {
+      display: inline-block;
+      margin-top: 35px;
+      padding: 18px 42px;
+      background: linear-gradient(135deg, #2ea043, #3fb950);
+      font-size: 1.2rem;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+
+    .cta-main:hover {
+      transform: translateY(-4px);
+      filter: brightness(1.15);
+    }
+
+    /* --- SECTION --- */
+    .section {
+      padding: 80px 20px;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.6rem;
+      margin-bottom: 50px;
+    }
+
+    /* --- FEATURE GRID --- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .feature-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      padding: 28px;
+      transition: 0.35s;
+      backdrop-filter: blur(6px);
+      animation: slideUp 1s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px);} 
+      to { opacity: 1; transform: translateY(0);} 
+    }
+
+    .feature-box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 30px rgba(31,111,235,0.25);
+    }
+
+    .feature-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    /* --- PRICING SECTION --- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+    }
+
+    .price-box {
+      background: rgba(255,255,255,0.04);
+      padding: 40px;
+      border-radius: 18px;
+      border: 1px solid #30363d;
+      text-align: center;
+      transition: 0.3s;
+      backdrop-filter: blur(8px);
+    }
+
+    .price-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 35px rgba(63,185,80,0.25);
+    }
+
+    .price {
+      font-size: 2.4rem;
+      margin: 20px 0;
+      font-weight: 700;
+      color: #3fb950;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, #238636, #2ea043);
+      padding: 14px 30px;
+      border-radius: 12px;
+      display: inline-block;
+      font-weight: 600;
+      margin-top: 20px;
+      transition: 0.25s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.12);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      text-align: center;
+      padding: 45px;
+      opacity: 0.6;
+      font-size: 1rem;
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">ETB</div>
+    <div>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a class="toggle-mode" onclick="toggleMode()">Toggle Theme</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header>
+    <h1>Evaluation Trader Blueprint</h1>
+    <p class="subtitle">A premium, modern system created to help traders pass funded evaluations with discipline, accuracy, and elite-level confidence.</p>
+    <a href="#pricing" class="cta-main">View Pricing</a>
+  </header>
+
+  <!-- FEATURES -->
+  <div class="section" id="features">
+    <h2>Elite Features for Serious Traders</h2>
+    <div class="grid">
+      <div class="feature-box">
+        <h3>📈 Precision Trade Alerts</h3>
+        <p>Daily alerts with optimized entries, SL, TP, and risk parameters built specifically for challenge rules.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>⚙ Challenge-Mode Position Sizing</h3>
+        <p>Risk-adjusted trades engineered for strict max loss and drawdown limits.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>🧠 Psychology & Discipline Framework</h3>
+        <p>A proven mental playbook to reduce emotional trading and maximize consistency.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>📘 Full Strategy Guide</h3>
+        <p>Your step-by-step blueprint during the evaluation, including rules, routines, and execution standards.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="section" id="pricing">
+    <h2>Choose Your Plan</h2>
+    <div class="pricing-grid">
+
+      <div class="price-box">
+        <h3>Starter Package</h3>
+        <div class="price">$58</div>
+        <p>PDF Guide + Risk Tools</p>
+        <a class="cta-btn" href="#">Get Starter</a>
+      </div>
+
+      <div class="price-box">
+        <h3>Pro Package</h3>
+        <div class="price">$158</div>
+        <p>PDF + Tools + Signal Access</p>
+        <a class="cta-btn" href="#">Get Pro</a>
+      </div>
+
+      <div class="price-box">
+        <h3>Elite Package</h3>
+        <div class="price">$298</div>
+        <p>Everything + 1-on-1 Guidance</p>
+        <a class="cta-btn" href="#">Get Elite</a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>© 2025 Evaluation Trader Blueprint. All rights reserved.</footer>
+
+  <!-- DARK/LIGHT MODE SCRIPT -->
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle('light');
+    }
+  </script>
+
+</body>
+</html>
